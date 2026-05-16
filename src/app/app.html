@@ -1,0 +1,75 @@
+<div class="container">
+  <h1>📋 User Directory</h1>
+  <p class="subtitle">Data consumed from the JSONPlaceholder API</p>
+
+  <div *ngIf="loading()" class="loading-state">
+    ⏳ Loading users...
+  </div>
+
+  <div *ngIf="error()" class="error-state">
+    ❌ {{ error() }}
+  </div>
+
+  <div *ngIf="!loading() && !error()">
+    <p class="counter">Total users: <strong>{{ users().length }}</strong></p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Username</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Company</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of users()">
+          <td>{{ user.id }}</td>
+          <td>{{ user.name }}</td>
+          <td>@{{ user.username }}</td>
+          <td>
+            <a [href]="'mailto:' + user.email">{{ user.email }}</a>
+          </td>
+          <td>{{ user.phone }}</td>
+          <td>{{ user.company.name }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>📝 Posts</h2>
+
+  <div *ngIf="loadingPosts()" class="loading-state">
+    ⏳ Loading posts...
+  </div>
+
+  <div *ngIf="postsError()" class="error-state">
+    ❌ {{ postsError() }}
+  </div>
+
+  <div *ngIf="!loadingPosts() && !postsError()">
+    <p class="counter">Total posts: <strong>{{ posts().length }}</strong></p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>User ID</th>
+          <th>Title</th>
+          <th>Body</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let post of posts()">
+          <td>{{ post.id }}</td>
+          <td>{{ post.userId }}</td>
+          <td>{{ post.title }}</td>
+          <td>{{ post.body }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
